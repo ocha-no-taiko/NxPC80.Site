@@ -1,0 +1,951 @@
+@function vw($px, $baseWidth)
+{
+	@return calc($px / $baseWidth) * 100vw;
+}
+
+// テーマ既定値。実際の値は event.json から index.php が :root に出力して上書きする
+:root
+{
+	--color-bg             : #0A0A0A;
+	--color-text           : #FFFFFF;
+	--color-accent         : #0000FF;
+	--font-body            : 'Noto Sans', sans-serif;
+	--font-heading         : 'redaction-50', sans-serif;
+	--font-performer-title : 'noto-sans', sans-serif;
+	--color-marquee-bg     : var(--color-bg);
+	--color-marquee-text   : var(--color-text);
+	--text-stretch         : 1;
+}
+
+.row
+{
+	margin : 0;
+}
+
+.col-md-6
+{
+	padding-left  : 0 !important;
+	padding-right : 0 !important;
+}
+
+.fs_24
+{
+	font-size : 1.5rem;
+
+	@media screen and (max-width: 767px) {
+		font-size : 1.5rem;
+	}
+}
+
+.fs_20
+{
+	font-size : 1.25rem !important;
+
+	@media screen and (max-width: 767px) {
+		font-size : 1.25rem;
+	}
+}
+
+.fs_16
+{
+	font-size : 1.0rem;
+
+	@media screen and (max-width: 767px) {
+		font-size : 1.0rem;
+	}
+}
+
+
+html, body
+{
+	margin           : 0;
+	padding          : 0;
+	border           : 0px;
+	height           : 100%;
+	color            : var(--color-text);
+	background-color : var(--color-bg);
+	font-size        : 16px;
+}
+
+body
+{
+	margin      : 0;
+	padding     : 0;
+	display     : inline;
+	max-width   : 1920px;
+	line-height : 100%;
+	color       : var(--color-text);
+	font-family : var(--font-body);
+	font-weight : 400;
+	line-height : 1.5;
+
+	@media screen and (max-width: 767px) {
+		font-size   : 16px;
+		line-height : 1.5;
+	}
+}
+
+.container-fluid
+{
+	background-color : var(--color-bg);
+}
+
+.text
+{
+	@extend .fs_16;
+	margin-top : 5px;
+}
+
+.innerarea
+{
+	width            : vw(1680, 1920);
+	max-width        : 1680px;
+
+	margin-left      : auto;
+	margin-right     : auto;
+
+	padding          : vw(100, 1920);
+
+	// Liquid Glass 風パネル。無色(色味を付けない)の磨りガラスで、
+	// 背景の雲動画がうっすら透けて見える。パネル内の文字は黒に切り替える。
+	--color-text            : #0A0A0A;
+	color                    : var(--color-text);
+
+	background-color        : rgba(255, 255, 255, 0.35);
+	backdrop-filter         : blur(24px) saturate(160%);
+	-webkit-backdrop-filter : blur(24px) saturate(160%);
+	border                  : 1px solid rgba(255, 255, 255, 0.6);
+	border-radius           : 8px;
+	box-shadow              : 0 8px 40px rgba(0, 0, 0, 0.15),
+	                          inset 0 1px 0 rgba(255, 255, 255, 0.5);
+
+	@media screen and (max-width: 767px) {
+		width     : vw(360, 390);
+		max-width : 360px;
+
+		padding   : vw(48, 390) vw(24, 390);
+	}
+}
+
+.heading
+{
+	@extend .fs_24;
+	font-family   : var(--font-heading);
+	font-weight   : 700;
+	font-style    : normal;
+	margin-bottom : 20px;
+}
+
+.title
+{
+	@extend .fs_20;
+	font-family   : var(--font-heading);
+	font-weight   : 400;
+	font-style    : normal;
+	margin-bottom : 10px;
+}
+
+// 見出し・タイトル・本文を横方向に引き伸ばす倍率は event.json の theme.textStretch(--text-stretch)。
+// vol.79 は 1.5(平べったい表情)、vol.80 は 1(伸ばさない)。
+// transform だけだと枠からはみ出すので、幅を 1/倍率 にしてちょうど収める。
+.heading,
+.title,
+.text
+{
+	display          : block;
+	width            : calc(100% / var(--text-stretch));
+	transform        : scaleX(var(--text-stretch));
+	transform-origin : left center;
+}
+
+.pc_only
+{
+	display : block;
+
+	@media screen and (max-width: 767px) {
+		display : none;
+	}
+}
+
+.sp_only
+{
+	display : none;
+
+	@media screen and (max-width: 767px) {
+		display : block;
+	}
+}
+
+a
+{
+	color           : #000;
+	text-decoration : none;
+
+	&:hover
+	{
+		color           : #000;
+		text-decoration : none;
+	}
+}
+
+.autolink
+{
+	a
+	{
+		text-decoration : underline !important;
+		word-break      : break-all;
+
+		&:hover
+		{
+			text-decoration : none !important;
+		}
+	}
+}
+
+.container-fluid
+{
+	padding-right : 0px;
+	padding-left  : 0px;
+}
+
+select
+{
+	border       : 2px solid #000 !important;
+	margin-right : 10px;
+}
+
+.selectarea
+{
+	display      : flex;
+	align-items  : center;
+	margin-right : 10px;
+}
+
+.selectarea
+{
+	p
+	{
+		display      : flex;
+		align-items  : center;
+
+		span
+		{
+			margin-right : 10px;
+
+			input
+			{
+				padding-right : 0;
+			}
+		}
+
+	}
+}
+
+
+.youtube
+{
+    position    : relative;
+    width       : 100%;
+    padding-top : 56.25%;
+
+	iframe
+	{
+		position : absolute;
+		top      : 0;
+		right    : 0;
+		width    : 100% !important;
+		height   : 100% !important;	
+	}
+}
+
+.video_bg
+{
+	position       : fixed;
+	top            : 0;
+	left           : 0;
+
+	width          : 100%;
+	height         : 100%;
+
+	z-index        : -1;
+	pointer-events : none;
+	overflow       : hidden;
+}
+
+.video
+{
+	position : absolute;
+	top      : 0;
+	left     : 0;
+
+	width    : 100%;
+	height   : 100%;
+
+	overflow : hidden;
+}
+
+.prev{
+	opacity : 1;
+}
+
+.next{
+	opacity : 0;
+}
+
+
+#firstView
+{
+	.scrollarea
+	{
+		font-family    : var(--font-heading);
+		font-size      : 24px;
+		opacity        : 0;
+		z-index        : -1;
+
+		position       : fixed;
+		bottom         : vw(100, 1920);
+		left           : 50%;
+		transform      : translateX(-50%);
+
+		pointer-events : none;
+
+		@media screen and (max-width: 767px) {
+			font-size : 16px;
+			color     : var(--color-accent);
+
+			bottom    : vw(16, 390);
+		}
+	}
+}
+
+@keyframes blinking
+{
+	0%
+	{
+		opacity: 0;
+	}
+
+	100%
+	{
+		opacity: 1;
+	}
+}
+
+.blink
+{
+	animation : blinking 0.75s ease-in-out infinite alternate;
+}
+
+.fadeOut{
+	transition : opacity 0.75s;
+	opacity    : 0 !important;
+}
+
+.fadeIn{
+	transition : opacity 0.75s;
+	opacity    : 1 !important;
+}
+
+video
+{
+	position        : absolute;
+	top             : 0;
+	left            : 0;
+
+	width           : 100%;
+	height          : 100%;
+
+	object-fit      : cover;
+	object-position : center;
+}
+
+#header
+{
+	.youtubeIcon
+	{
+		position    : fixed;
+		bottom      : 50px;
+		right       : 25px;
+
+		display     : inline-block;
+		z-index     : 1000;
+
+		@media screen and (max-width: 767px) {
+			bottom : vw(24, 390);
+			right : vw(16, 390);
+		}
+
+		img
+		{
+			display   : block;
+			height    : vw(200, 1920);
+			width     : auto;
+
+			@media screen and (max-width: 767px) {
+				height : vw(100, 390);
+			}
+		}
+	}
+
+
+	.datearea
+	{
+		position         : fixed;
+		top              : 0;
+		left             : 0;
+
+		width            : 100%;
+		height           : vw(40, 1920);
+
+		z-index          : 3;
+		background-color : var(--color-marquee-bg);
+
+		display          : flex;
+		align-items      : center;
+		overflow         : hidden;
+
+		@media screen and (max-width: 767px) {
+			height : vw(32, 390);
+		}
+
+		@keyframes infinity-scroll-left {
+			from {
+			  transform: translateX(0);
+			}
+
+			to {
+				transform: translateX(-100%);
+			}
+		}
+
+		.scroll-infinity
+		{
+			width       : 100%;
+			height      : 100%;
+			display     : flex;
+			align-items : center;
+			overflow    : hidden;
+		}
+
+		.scroll-infinity__wrap
+		{
+			display  : flex;
+			overflow : hidden;
+		}
+
+		.scroll-infinity__list
+		{
+			display     : flex;
+			align-items : center;
+			list-style  : none;
+
+			padding     : 0;
+			margin      : 0;
+		}
+
+		.scroll-infinity__list--left
+		{
+			animation : infinity-scroll-left 80s infinite linear 0.5s both;
+
+			@media screen and (max-width: 767px) {
+				animation-duration : 50s;
+			}
+		}
+
+		.scroll-infinity__item
+		{
+			width : calc(100vw / 10);
+
+			@media screen and (max-width: 767px) {
+				width : calc(100vw / 10);
+			}
+		}
+
+		.scroll-infinity__item>img
+		{
+			width : 100%;
+		}
+
+		.scroll-infinity__item--text
+		{
+			display     : flex;
+			align-items : center;
+			flex-shrink : 0;
+
+			font-family : var(--font-heading);
+			font-size   : vw(16, 1920);
+			color       : var(--color-marquee-text);
+
+			width       : calc(vw(1920, 1920) / 5);
+			height      : 100%;
+
+			white-space : nowrap;
+			transform   : skewX(-12deg);
+
+			@media screen and (max-width: 767px) {
+				font-size : vw(16, 390);
+
+				width     : calc(vw(390, 390) / 1);
+
+				transform : skewX(-12deg);
+			}
+		}
+	}
+}
+
+
+#main
+{
+	.innerarea
+	{
+		margin-top : vw(1154, 1920);
+
+		@media screen and (max-width: 767px) {
+			margin-top : vw(1300, 390);
+		}
+	}
+
+	// インタラクティブポスターのときは、ファーストビュー(画面1枚分)をまるごとポスターに使う
+	.firstview-poster &
+	{
+		position       : relative;
+		z-index        : 1;
+		pointer-events : none;   // パネルの外側(左右の余白)はポスターを触れるようにする
+
+		.innerarea
+		{
+			pointer-events : auto;
+			margin-top     : 100vh;
+			margin-top     : 100svh;
+		}
+	}
+	
+	.infoarea
+	{
+		margin-bottom : 100px;
+
+		@media screen and (max-width: 767px) {
+			margin-bottom : 200px;
+		}
+
+		.contents
+		{
+			margin-top    : 20px;
+			margin-bottom : 20px;
+
+			.text
+			{
+				margin-bottom : 10px;
+			}
+		}
+	}
+
+	.timetablearea
+	{
+		margin-bottom : 100px;
+
+		@media screen and (max-width: 767px) {
+			margin-bottom : 200px;
+		}
+
+		img
+		{
+			width  : 100%;
+			height : auto;
+		}
+	}
+
+	.performersarea
+	{
+		margin-bottom : 200px;
+
+		.heading
+		{
+			margin-bottom : 30px;
+		}
+
+		.performers
+		{
+			display               : grid;
+			grid-template-columns : repeat(2, 1fr);
+			row-gap               : vw(90, 1920);
+			column-gap            : vw(150, 1920);
+
+			@media screen and (max-width: 767px) {
+				grid-template-columns : repeat(1, 1fr);
+				row-gap               : vw(90, 390);
+				column-gap            : vw(90, 390);
+			}
+
+			.content
+			{
+				width : vw(650, 1920);
+				max-width : 650px;
+
+				@media screen and (max-width: 767px) {
+					width : 100%;
+				}
+
+				.imagearea
+				{
+					width           : 100%;
+					height          : vw(270, 1920);
+					max-height      : 270px;
+
+					padding         : 0 vw(120, 1920);
+
+					text-align      : center;
+					justify-content : space-between;
+
+					@media screen and (max-width: 767px) {
+						padding : 0;
+
+						height   : vw(190, 390);
+						max-height : 190px;
+					}
+					
+					&.onePieceImage
+					{
+						img
+						{
+							width      : vw(270, 1920);
+							max-width  : 270px;
+							height     : vw(270, 1920);
+							max-height : 270px;
+							object-fit : cover;
+
+							@media screen and (max-width: 767px) {
+								width      : vw(190, 390);
+								max-width  : 190px;
+								height     : vw(190, 390);
+								max-height : 190px;
+							}
+						}
+					}
+
+					&.twoPieceImage
+					{
+						display         : flex;
+						justify-content : space-between;
+
+						img
+						{
+							width      : vw(202, 1920);
+							max-width  : 202px;
+							height     : vw(202, 1920);
+							max-height : 202px;
+							object-fit : cover;
+
+							@media screen and (max-width: 767px) {
+								width      : vw(154, 390);
+								max-width  : 154px;
+								height     : vw(154, 390);
+								max-height : 154px;
+							}
+						}
+
+						.image1
+						{
+							align-self : flex-start;
+						}
+
+						.image2
+						{
+							align-self : flex-end;
+						}
+					}
+					&.threePieceImage
+					{
+						display         : flex;
+						justify-content : space-between;
+
+						img
+						{
+							width      : vw(135, 1920);
+							max-width  : 135px;
+							height     : vw(135, 1920);
+							max-height : 135px;
+							object-fit : cover;
+
+							@media screen and (max-width: 767px) {
+								width      : vw(102, 390);
+								max-width  : 102px;
+								height     : vw(102, 390);
+								max-height : 102px;
+							}
+						}
+
+						.image1
+						{
+							align-self : flex-start;
+						}
+
+						.image2
+						{
+							align-self : center;
+						}
+
+						.image3
+						{
+							align-self : flex-end;
+						}
+					}
+				}
+
+				.title
+				{
+					margin-top    : 20px;
+					margin-bottom : 10px;
+					font-family   : var(--font-performer-title);
+				}
+
+				.tagarea
+				{
+					display       : flex;
+					flex-wrap     : wrap;
+					gap           : 6px;
+
+					margin-bottom : 10px;
+
+					.tag
+					{
+						display       : inline-block;
+
+						padding       : 2px 10px;
+
+						border        : 1px solid var(--color-text);
+						border-radius : 100px;
+
+						font-size     : 12px;
+						line-height   : 1.5;
+						color         : var(--color-text);
+
+						white-space   : nowrap;
+					}
+				}
+			}
+		}
+	}
+
+	#footer
+	{
+		@extend .fs_20;
+		text-align : center;
+
+		@media screen and (max-width: 767px) {
+			font-size : 14px !important;
+			margin-top : 50px;
+		}
+	}
+}
+
+
+/* =========================================================
+   ゲスト演出(vol.80〜: シンプルな黒縁)
+   event.json で performer に "guest": true を付けると有効。
+   画像を黒縁で囲み、左上にラベル(event.json の guestLabel)を付ける。
+   ========================================================= */
+
+.guestframe
+{
+	position    : relative;
+	display     : inline-block;
+	line-height : 0;          // img 下の余白を消す
+
+	outline        : 3px solid #111111;
+	outline-offset : 5px;
+
+	@media screen and (max-width: 767px) {
+		outline-width  : 2px;
+		outline-offset : 4px;
+	}
+}
+
+.guest-badge
+{
+	position       : absolute;
+	top            : -14px;
+	left           : -14px;
+	z-index        : 2;
+
+	padding        : 4px 10px;
+
+	font-family    : var(--font-heading);
+	font-size      : 13px;
+	line-height    : 1;
+	letter-spacing : 0.08em;
+	color          : #FFFFFF;
+	background     : #111111;
+	white-space    : nowrap;
+
+	@media screen and (max-width: 767px) {
+		font-size : 11px;
+		padding   : 3px 8px;
+		top       : -12px;
+		left      : -12px;
+	}
+}
+
+/* =========================================================
+   素材がまだ届いていない出演者の「coming soon」枠
+   event.json で images を [] にすると表示される。
+   ========================================================= */
+
+#main .performersarea .performers .content .imagearea .placeholder-image
+{
+	display         : inline-flex;
+	align-items     : center;
+	justify-content : center;
+	box-sizing      : border-box;
+
+	width           : vw(270, 1920);
+	max-width       : 270px;
+	height          : vw(270, 1920);
+	max-height      : 270px;
+
+	border          : 2px dashed rgba(17, 17, 17, 0.45);
+	background      : rgba(255, 255, 255, 0.25);
+
+	font-family     : var(--font-heading);
+	font-size       : 14px;
+	line-height     : 1;
+	letter-spacing  : 0.08em;
+	color           : rgba(17, 17, 17, 0.6);
+
+	@media screen and (max-width: 767px) {
+		width      : vw(190, 390);
+		max-width  : 190px;
+		height     : vw(190, 390);
+		max-height : 190px;
+	}
+}
+
+#main .performersarea .performers .content.is-placeholder > .title
+{
+	opacity : 0.55;
+}
+
+/* =========================================================
+   インタラクティブポスター(ファーストビュー)
+   event.json の firstView.type が "poster" のときに使われる。
+   描画は src/poster/main.js(Three.js)。
+   ========================================================= */
+
+.sr
+{
+	position  : absolute;
+	width     : 1px;
+	height    : 1px;
+	overflow  : hidden;
+	clip-path : inset(50%);
+}
+
+.poster_bg
+{
+	position : fixed;
+	top      : 0;
+	left     : 0;
+	z-index  : 0;
+
+	width    : 100%;
+	// スマホでツールバーが伸び縮みしても大きさが変わらないよう、大きい方のビューポート高さに固定する
+	height   : 100vh;
+	height   : 100lvh;
+
+	background-color : #CBCBCB;
+
+	#stage
+	{
+		display             : block;
+		width               : 100%;
+		height              : 100%;
+
+		// 何もない所の縦スワイプはページのスクロールにする(ケーブル等に触れたときは main.js 側で止める)
+		touch-action        : pan-y;
+		-webkit-user-select : none;
+		user-select         : none;
+		-webkit-touch-callout : none;
+	}
+
+	#posterFallback
+	{
+		display    : none;
+		position   : absolute;
+		inset      : 0;
+		width      : 100%;
+		height     : 100%;
+		object-fit : contain;
+	}
+}
+
+.no-webgl
+{
+	.poster_bg #stage,
+	#posterTools
+	{
+		display : none;
+	}
+
+	.poster_bg #posterFallback
+	{
+		display : block;
+	}
+}
+
+#posterTools
+{
+	position : fixed;
+	top      : calc(#{vw(40, 1920)} + 12px);
+	right    : 16px;
+	z-index  : 4;
+
+	display  : flex;
+	gap      : 6px;
+
+	transition : opacity 0.4s;
+
+	@media screen and (max-width: 767px) {
+		top : calc(#{vw(32, 390)} + 10px);
+	}
+
+	// ファーストビューを過ぎたら(パネルと重ならないよう)隠す
+	&.is-hidden
+	{
+		opacity        : 0;
+		pointer-events : none;
+	}
+
+	button
+	{
+		font-family    : 'DotGothic16', ui-monospace, monospace;
+		font-size      : 11px;
+		letter-spacing : 0.04em;
+		color          : #111111;
+		background     : transparent;
+
+		border         : 1.5px solid #111111;
+		border-radius  : 999px;
+		padding        : 2px 9px;
+		cursor         : pointer;
+
+		transition     : background 0.15s, color 0.15s;
+
+		&:hover
+		{
+			background : #111111;
+			color      : #CBCBCB;
+		}
+
+		&:focus-visible
+		{
+			outline        : 3px solid #FF7C2A;
+			outline-offset : 2px;
+		}
+	}
+}
+
+.firstview-poster #firstView .scrollarea
+{
+	z-index : 2;
+	color   : var(--color-text);
+}

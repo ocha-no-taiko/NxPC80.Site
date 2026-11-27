@@ -1,0 +1,136 @@
+{
+    "event": {
+        "title": "NxPC.Live vol.80",
+        "date": "2026.12.5",
+        "dayOfWeek": "Sat",
+        "openTime": "",
+        "closeTime": "",
+        "venue": {
+            "name": "Softopia Japan Center Gallery 2",
+            "address": "岐阜県大垣市加賀野4丁目1-7 ソフトピアジャパン センタービル ギャラリー2",
+            "addressLinesSp": [
+                "センタービル ギャラリー2",
+                "岐阜県大垣市加賀野4丁目1-7"
+            ]
+        },
+        "about": [
+            "クラブやライブにおけるアーティストと観客の相互作用を追求するNxPC.Lab。 メディアテクノロジーを駆使して、音楽体験を拡張し、観客を巻き込む場の臨場感を創り出す。現代のメディア体験において必要とされる対話性、参加性をデバイス、インタフェース、ネットワークといったメディアテクノロジーを駆使することで、音楽体験を拡張し、音楽空間におけるコミュニケーションを次のステージへ導くための研究開発、イベントを実施している。",
+            "実験の場としてのイベントNxPC.Liveを中心に、レクチャーやワークショップ、ネットラジオなどの活動を行っている。"
+        ]
+    },
+    "live": {
+        "url": "https://www.youtube.com/@nxpclab",
+        "start": "",
+        "end": ""
+    },
+    "theme": {
+        "colors": {
+            "background": "#CBCBCB",
+            "text": "#111111",
+            "accent": "#FF7C2A",
+            "marqueeBackground": "#111111",
+            "marqueeText": "#F2EFE6"
+        },
+        "fonts": {
+            "stylesheets": [
+                "https://fonts.googleapis.com/css2?family=DotGothic16&display=swap",
+                "https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap",
+                "https://use.typekit.net/dxk7knf.css"
+            ],
+            "body": "'平成丸ゴシック Std W4', 'HeiseiMaruGoStd-W4', heisei-maru-gothic-std, 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif",
+            "heading": "'DotGothic16', ui-monospace, monospace",
+            "performerTitle": "'DotGothic16', ui-monospace, monospace"
+        },
+        "textStretch": 1
+    },
+    "firstView": {
+        "type": "poster",
+        "poster": {
+            "script": "./poster/main.js",
+            "threeModule": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "fallbackImage": "./poster/assets/poster.jpg",
+            "title": "まるめる ひっぱる",
+            "ledText": "NxPC.Live vol.80　　2026年12月5日　　@ソフトピアジャパンセンタービル ギャラリー2　　　",
+            "buttons": {
+                "shuffle": "シャッフル",
+                "reset": "もとにもどす"
+            }
+        },
+        "videos": {
+            "pcFirst": "",
+            "pcSecond": "",
+            "sp": ""
+        }
+    },
+    "assets": {
+        "timetable": "",
+        "youtubeIcon": "./assets/images/youtube_logo.png"
+    },
+    "guestLabel": "GUEST from OMMF",
+    "performerPlaceholder": {
+        "imageText": "coming soon"
+    },
+    "credits": [
+        "visual design: TBA",
+        "web: TBA"
+    ],
+    "performers": [
+        {
+            "teamName": "谷浦 朋文",
+            "description": "電子機器の回路をハッキングして想定外の音を引き出す「サーキットベンディング」を駆使するサウンドパフォーマーのひとり。<br>オリジナルの電子楽器の制作に傾倒する傍らで、バンド「世紀マ3」のメンバーとしても活動中。",
+            "tags": [
+                "circuit_bending"
+            ],
+            "guest": true,
+            "images": []
+        },
+        {
+            "teamName": "1+01",
+            "description": "セッション２．０",
+            "tags": [
+                "Jazz",
+                "Session"
+            ],
+            "images": [
+                "./assets/images/1plus01.png"
+            ]
+        },
+        {
+            "teamName": "Zuckerberg420",
+            "description": "ｱｲﾗﾌﾞ internet !!!  🔫💓🩷🩷💓💓🌚💣🗿🪽",
+            "tags": [],
+            "images": [
+                "./assets/images/zuckerberg420.png"
+            ]
+        },
+        {
+            "teamName": "†mimizu",
+            "description": "ぽきたw mimizンゴ！？ ありえん良さみが深いw Maker faireからのNxPC.Liveで優勝せえへん？ そり！そりすぎてソリになったw や、漏れのモタクと化したことのNASA✋ そりでわ、無限に練りをしまつ ぽやしみ〜",
+            "tags": [
+                "hyperpop",
+                "sukotatsu_kingdom"
+            ],
+            "images": [
+                "./assets/images/mimizu.png"
+            ]
+        },
+        {
+            "teamName": "coming soon",
+            "description": "",
+            "tags": [],
+            "images": []
+        },
+        {
+            "teamName": "coming soon",
+            "description": "",
+            "tags": [],
+            "images": []
+        },
+        {
+            "teamName": "coming soon",
+            "description": "",
+            "tags": [],
+            "images": []
+        }
+    ]
+}

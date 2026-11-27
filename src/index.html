@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<title>NxPC.Live vol.80</title>
+
+	<link rel="stylesheet" href="css/reset.css">
+	<link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+	<link rel="stylesheet" href="style.css">
+	<link href="https://use.fontawesome.com/releases/v5.6.1/css/all.css" rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap" rel="stylesheet">
+	<link href="https://use.typekit.net/dxk7knf.css" rel="stylesheet">
+
+	<style>
+		:root {
+			--color-bg              : #CBCBCB;
+			--color-text            : #111111;
+			--color-accent          : #FF7C2A;
+			--color-marquee-bg      : #111111;
+			--color-marquee-text    : #F2EFE6;
+			--font-body             : '平成丸ゴシック Std W4', 'HeiseiMaruGoStd-W4', heisei-maru-gothic-std, 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+			--font-heading          : 'DotGothic16', ui-monospace, monospace;
+			--font-performer-title  : 'DotGothic16', ui-monospace, monospace;
+			--text-stretch          : 1;
+		}
+	</style>
+	<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+	<script>window.NXPC_POSTER = {"ledText":"NxPC.Live vol.80　　2026年12月5日　　@ソフトピアジャパンセンタービル ギャラリー2　　　"};</script>
+</head>
+
+<body class="firstview-poster">
+	<div id="header">
+		<a href="https://www.youtube.com/@nxpclab" class="youtubeIcon" style="display:none;">
+			<img src="./assets/images/youtube_logo.png">
+		</a>
+
+		<div class="datearea">
+			<div class="scroll-infinity">
+				<div class="scroll-infinity__wrap">
+					<ul class="scroll-infinity__list scroll-infinity__list--left">
+						<li class="scroll-infinity__item--text">2026.12.5(Sat)_Softopia Japan Center Gallery 2</li>
+						<li class="scroll-infinity__item--text">2026.12.5(Sat)_Softopia Japan Center Gallery 2</li>
+						<li class="scroll-infinity__item--text">2026.12.5(Sat)_Softopia Japan Center Gallery 2</li>
+						<li class="scroll-infinity__item--text">2026.12.5(Sat)_Softopia Japan Center Gallery 2</li>
+						<li class="scroll-infinity__item--text">2026.12.5(Sat)_Softopia Japan Center Gallery 2</li>
+					</ul>
+					<ul class="scroll-infinity__list scroll-infinity__list--left">
+						<li class="scroll-infinity__item--text">2026.12.5(Sat)_Softopia Japan Center Gallery 2</li>
+						<li class="scroll-infinity__item--text">2026.12.5(Sat)_Softopia Japan Center Gallery 2</li>
+						<li class="scroll-infinity__item--text">2026.12.5(Sat)_Softopia Japan Center Gallery 2</li>
+						<li class="scroll-infinity__item--text">2026.12.5(Sat)_Softopia Japan Center Gallery 2</li>
+						<li class="scroll-infinity__item--text">2026.12.5(Sat)_Softopia Japan Center Gallery 2</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<div id="firstView">
+			<div class="poster_bg">
+				<h1 class="sr">まるめる ひっぱる</h1>
+				<canvas id="stage" aria-label="ケーブルを引っ張ったり丸めたり、挿し替えたりできるインタラクティブなポスター"></canvas>
+				<img id="posterFallback" src="./poster/assets/poster.jpg" alt="まるめる ひっぱる">
+			</div>
+			<div id="posterTools">
+				<button id="shuffle" type="button">シャッフル</button>
+				<button id="reset" type="button">もとにもどす</button>
+			</div>
+
+			<div class="scrollarea ready">
+					<span class="blink">Loading...</span>
+				</div>
+		</div>
+	</div>
+    <div id="main">
+		<div class="innerarea d-none">
+			<div class="infoarea">
+				<div class="heading">
+					info
+				</div>
+				<div class="contents">
+					<div class="title">
+						Date
+					</div>
+					<div class="text">
+						{ 2026.12.5 (Sat) }
+					</div>
+					<div class="title">
+						Venue
+					</div>
+					<div class="text pc_only">
+						{ Softopia Japan Center Gallery 2_岐阜県大垣市加賀野4丁目1-7 ソフトピアジャパン センタービル ギャラリー2 }
+					</div>
+					<div class="text sp_only">
+						{ センタービル ギャラリー2<br>岐阜県大垣市加賀野4丁目1-7 }
+					</div>
+				</div>
+				<div class="contents">
+					<div class="title">
+						About NxPC
+					</div>
+					<div class="text mb-0">
+					クラブやライブにおけるアーティストと観客の相互作用を追求するNxPC.Lab。 メディアテクノロジーを駆使して、音楽体験を拡張し、観客を巻き込む場の臨場感を創り出す。現代のメディア体験において必要とされる対話性、参加性をデバイス、インタフェース、ネットワークといったメディアテクノロジーを駆使することで、音楽体験を拡張し、音楽空間におけるコミュニケーションを次のステージへ導くための研究開発、イベントを実施している。<br>実験の場としてのイベントNxPC.Liveを中心に、レクチャーやワークショップ、ネットラジオなどの活動を行っている。
+					</div>
+				</div>
+			</div>
+
+
+
+			<div class="performersarea">
+				<div class="heading">
+					Performer
+				</div>
+
+				<div class="performers">
+					<div class="content guest">
+						<div class="imagearea onePieceImage">
+							<span class="guestframe image1">
+								<span class="placeholder-image">coming soon</span>
+								<span class="guest-badge">GUEST from OMMF</span>
+							</span>
+						</div>
+						<div class="title">
+							谷浦 朋文
+						</div>
+						<div class="tagarea">
+							<span class="tag">circuit_bending</span>
+						</div>
+						<div class="text">
+							電子機器の回路をハッキングして想定外の音を引き出す「サーキットベンディング」を駆使するサウンドパフォーマーのひとり。<br>オリジナルの電子楽器の制作に傾倒する傍らで、バンド「世紀マ3」のメンバーとしても活動中。
+						</div>
+					</div>
+					<div class="content">
+						<div class="imagearea onePieceImage">
+							<img class="image1" src="./assets/images/1plus01.png">
+						</div>
+						<div class="title">
+							1+01
+						</div>
+						<div class="tagarea">
+							<span class="tag">Jazz</span>
+							<span class="tag">Session</span>
+						</div>
+						<div class="text">
+							セッション２．０
+						</div>
+					</div>
+					<div class="content">
+						<div class="imagearea onePieceImage">
+							<img class="image1" src="./assets/images/zuckerberg420.png">
+						</div>
+						<div class="title">
+							Zuckerberg420
+						</div>
+						<div class="text">
+							ｱｲﾗﾌﾞ internet !!!  🔫💓🩷🩷💓💓🌚💣🗿🪽
+						</div>
+					</div>
+					<div class="content">
+						<div class="imagearea onePieceImage">
+							<img class="image1" src="./assets/images/mimizu.png">
+						</div>
+						<div class="title">
+							†mimizu
+						</div>
+						<div class="tagarea">
+							<span class="tag">hyperpop</span>
+							<span class="tag">sukotatsu_kingdom</span>
+						</div>
+						<div class="text">
+							ぽきたw mimizンゴ！？ ありえん良さみが深いw Maker faireからのNxPC.Liveで優勝せえへん？ そり！そりすぎてソリになったw や、漏れのモタクと化したことのNASA✋ そりでわ、無限に練りをしまつ ぽやしみ〜
+						</div>
+					</div>
+					<div class="content is-placeholder">
+						<div class="imagearea onePieceImage">
+							<span class="placeholder-image image1">coming soon</span>
+						</div>
+						<div class="title">
+							coming soon
+						</div>
+					</div>
+					<div class="content is-placeholder">
+						<div class="imagearea onePieceImage">
+							<span class="placeholder-image image1">coming soon</span>
+						</div>
+						<div class="title">
+							coming soon
+						</div>
+					</div>
+					<div class="content is-placeholder">
+						<div class="imagearea onePieceImage">
+							<span class="placeholder-image image1">coming soon</span>
+						</div>
+						<div class="title">
+							coming soon
+						</div>
+					</div>
+				</div>
+			</div>
+			<div id="footer">
+			visual design: TBA<br>web: TBA
+			</div>
+		</div>
+    </div>
+
+
+	<script src="jquery-2.1.3.min.js"></script>
+	<script src="bootstrap/js/bootstrap.min.js"></script>
+	<script src="main.js"></script>
+	<script type="module" src="./poster/main.js"></script>
+
+</body>
+</html>
