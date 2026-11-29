@@ -71,18 +71,48 @@
         "imageText": "coming soon"
     },
     "credits": [
-        "visual design: TBA",
-        "web: TBA"
+        "visual design: 米田、Yuki Yoshikawa、OUGA",
+        "web: Tusq"
     ],
     "performers": [
+        {
+            "teamName": "Keisuke Matsumoto",
+            "description": "中京大学でCarl Stone氏に師事。メーカー勤務の傍ら、ユニット「meta-lic」で浜松市鴨江アートセンターAIR採択。<br>音源のサンプリングと再構築を軸に、その場限りの音響空間を立ち上げる。",
+            "tags": [
+                "サンプリング",
+                "ノイズ",
+                "即興"
+            ],
+            "guest": true,
+            "images": [
+                "./assets/images/matsumoto.png"
+            ]
+        },
+        {
+            "teamName": "D.F.Mac. @TripArts Music",
+            "description": "ノートPC1台でサウンドコラージュを自動生成するアプリケーション「RG」のデモを行います！",
+            "tags": [
+                "Webアプリ",
+                "自作プログラム",
+                "生成音楽"
+            ],
+            "guest": true,
+            "images": [
+                "./assets/images/dfmac.jpg"
+            ]
+        },
         {
             "teamName": "谷浦 朋文",
             "description": "電子機器の回路をハッキングして想定外の音を引き出す「サーキットベンディング」を駆使するサウンドパフォーマーのひとり。<br>オリジナルの電子楽器の制作に傾倒する傍らで、バンド「世紀マ3」のメンバーとしても活動中。",
             "tags": [
-                "circuit_bending"
+                "ノイズ",
+                "即興",
+                "自作楽器"
             ],
             "guest": true,
-            "images": []
+            "images": [
+                "./assets/images/taniura.jpg"
+            ]
         },
         {
             "teamName": "1+01",
@@ -115,21 +145,13 @@
             ]
         },
         {
-            "teamName": "coming soon",
-            "description": "",
-            "tags": [],
-            "images": []
-        },
-        {
-            "teamName": "coming soon",
-            "description": "",
-            "tags": [],
-            "images": []
-        },
-        {
-            "teamName": "coming soon",
-            "description": "",
-            "tags": [],
+            "teamName": "⊹₊⟡⋆˚⊹₊₊⟡⋆˚⊹₊⟡⋆˚⟡⋆˚",
+            "description": "自己のしがらみを引き受けたまま、☆変身☆",
+            "tags": [
+                "repeat",
+                "communication",
+                "metamorphosis"
+            ],
             "images": []
         }
     ]
