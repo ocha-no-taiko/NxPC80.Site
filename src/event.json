@@ -3,7 +3,7 @@
         "title": "NxPC.Live vol.80",
         "date": "2026.12.5",
         "dayOfWeek": "Sat",
-        "openTime": "",
+        "openTime": "13:30",
         "closeTime": "",
         "venue": {
             "name": "Softopia Japan Center Gallery 2",
@@ -128,7 +128,9 @@
         {
             "teamName": "Zuckerberg420",
             "description": "ｱｲﾗﾌﾞ internet !!!  🔫💓🩷🩷💓💓🌚💣🗿🪽",
-            "tags": [],
+            "tags": [
+                "instagram"
+            ],
             "images": [
                 "./assets/images/zuckerberg420.png"
             ]
@@ -152,7 +154,9 @@
                 "communication",
                 "metamorphosis"
             ],
-            "images": []
+            "images": [
+                "./assets/images/sparkle.png"
+            ]
         }
     ]
 }

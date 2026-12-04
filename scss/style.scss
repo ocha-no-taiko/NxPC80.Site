@@ -476,8 +476,11 @@ video
 			font-size   : vw(16, 1920);
 			color       : var(--color-marquee-text);
 
-			width       : calc(vw(1920, 1920) / 5);
-			height      : 100%;
+			// 文言が長くなっても隣と重ならないよう、幅は「最低これだけ」にして後ろに余白を取る
+			box-sizing    : content-box;
+			min-width     : calc(vw(1920, 1920) / 5);
+			padding-right : 2em;
+			height        : 100%;
 
 			white-space : nowrap;
 			transform   : skewX(-12deg);
@@ -485,7 +488,7 @@ video
 			@media screen and (max-width: 767px) {
 				font-size : vw(16, 390);
 
-				width     : calc(vw(390, 390) / 1);
+				min-width : calc(vw(390, 390) / 1);
 
 				transform : skewX(-12deg);
 			}

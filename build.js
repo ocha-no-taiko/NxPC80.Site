@@ -39,6 +39,10 @@ function buildTimeRange(event, separator) {
 	if (!event.openTime && !event.closeTime) {
 		return '';
 	}
+	// 終了時刻が未定(開始時刻のみ)なら「13:30〜」の形にする
+	if (!event.closeTime) {
+		return `${separator}${event.openTime}〜`;
+	}
 	return `${separator}${event.openTime}-${event.closeTime}`;
 }
 
