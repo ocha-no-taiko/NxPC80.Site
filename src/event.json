@@ -4,7 +4,7 @@
         "date": "2026.12.5",
         "dayOfWeek": "Sat",
         "openTime": "13:30",
-        "closeTime": "",
+        "closeTime": "16:50",
         "venue": {
             "name": "Softopia Japan Center Gallery 2",
             "address": "岐阜県大垣市加賀野4丁目1-7 ソフトピアジャパン センタービル ギャラリー2",
@@ -63,7 +63,7 @@
         }
     },
     "assets": {
-        "timetable": "",
+        "timetable": "./assets/images/timetable.webp",
         "youtubeIcon": "./assets/images/youtube_logo.png"
     },
     "guestLabel": "GUEST from OMMF",

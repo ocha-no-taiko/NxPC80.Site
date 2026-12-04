@@ -551,10 +551,14 @@ video
 			margin-bottom : 200px;
 		}
 
+		// vol.80 のタイムテーブルは縦長なので、PCでは幅を抑えて中央に置く
 		img
 		{
-			width  : 100%;
-			height : auto;
+			display   : block;
+			width     : 100%;
+			max-width : 600px;
+			height    : auto;
+			margin    : 0 auto;
 		}
 	}
 

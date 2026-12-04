@@ -113,7 +113,7 @@ function buildTimetable(assets) {
 					time table
 				</div>
 				<div class="contents">
-					<img src="${escapeHtml(normalizePath(assets.timetable))}">
+					<img src="${escapeHtml(normalizePath(assets.timetable))}" alt="タイムテーブル">
 				</div>
 			</div>`;
 }
